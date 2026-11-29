@@ -1,88 +1,136 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import toast from 'react-hot-toast';
-import { Mail, Lock, ShoppingBag } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { toast } from "react-toastify";
+import { Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { FcGoogle } from "react-icons/fc";
 import Button from "../components/ui/Buttons";
 import logoImage from "../assets/logo.png";
-
-import { Eye, EyeOff } from "lucide-react";
-import { FcGoogle } from "react-icons/fc";
-
-
-    // const [email, setEmail] = useState("");
-
-//////////////////////////
+import { loginUser } from "../api/auth";
+import { setAuthToken } from "../api/axios";
 
 function Login() {
-
-  //Logic
   const navigate = useNavigate();
-  const { loginUser } = useAuth();
-  const [ loading, setLoading ] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
+  const location = useLocation();
 
   const [form, setForm] = useState({
-    email: "",
+    email: localStorage.getItem("nexcart-remembered-email") || "",
     password: "",
   });
 
+  const [rememberMe, setRememberMe] = useState(
+    Boolean(localStorage.getItem("nexcart-remembered-email")),
+  );
 
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
+  // Handle input changes.
+  const handleChange = (event) => {
+    const { name, value } = event.target;
 
-const onSubmit = async (e) => {
-  e.preventDefault();
-  setError("");
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
 
-  if (!form.email || !form.password) {
-    return toast.error("please fill all fields");
-  }
+    if (error) {
+      setError("");
+    }
+  };
 
-  setLoading(true);
+  // Handle real API authentication.
+  const onSubmit = async (event) => {
+    event.preventDefault();
 
-  try {
-    await loginUser(form);
-    toast.success("login successful");
+    if (loading) return;
 
-    setTimeout(() => {
-      navigate("/dashboard");
-    }, 1000);
-  } catch (error) {
-    const message =
-      error?.response?.data?.message || "please check your credentials";
+    setError("");
 
-    setError(message);
-    toast.error(message);
-  } finally {
-    setLoading(false);
-  }
-};
+    const email = form.email.trim().toLowerCase();
+    const password = form.password;
 
+    if (!email || !password) {
+      setError("Please enter your email address and password.");
+      return;
+    }
 
+    setLoading(true);
 
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setError("");
+    try {
+      // Authenticate against the backend.
+      const response = await loginUser({
+        email,
+        password,
+      });
 
-  //   if (!email || !password) {
-  //     setError("Please fill in all fields.");
-  //     return;
-  //   }
+      const token = response?.token;
+      const user = response?.user;
 
-  //   localStorage.removeItem("dashboard-token");
+      if (!token || !user) {
+        throw new Error("The server returned an incomplete login response.");
+      }
 
-  //   const result = await loginUser(email, password);
+      // Only administrators can access the dashboard.
+      if (user.role?.toLowerCase() !== "admin") {
+        throw new Error(
+          "Access denied. This account does not have administrator permissions.",
+        );
+      }
 
-  //   if (!result.success) {
-  //     setError(result.message);
-  //     return;
-  //   }
+      // Store the real JWT.
+      setAuthToken(token);
 
-  //   console.log("Login Success");
+      // Remember email only when requested.
+      if (rememberMe) {
+        localStorage.setItem("nexcart-remembered-email", email);
+      } else {
+        localStorage.removeItem("nexcart-remembered-email");
+      }
 
-  //   navigate("/orders");
-  // };
+      // Store authenticated user for the current session.
+      const loggedInUser = {
+        id: user._id ?? user.id,
+        username: user.username ?? user.name ?? "",
+        email: user.email ?? email,
+        role: user.role,
+      };
+
+      sessionStorage.setItem("nexcart-auth-user", JSON.stringify(loggedInUser));
+
+      // Compatibility with components using adminName.
+      sessionStorage.setItem(
+        "adminName",
+        loggedInUser.username || loggedInUser.email,
+      );
+
+      toast.success(`Welcome back, ${loggedInUser.username || "Admin"}!`);
+
+      // Redirect to the originally requested page or dashboard.
+      const redirectTo = location.state?.from?.pathname || "/dashboard";
+
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      console.error("Login failed:", err);
+
+      // Clear authentication state after a failed login.
+      setAuthToken(null);
+      sessionStorage.removeItem("nexcart-auth-user");
+      sessionStorage.removeItem("adminName");
+
+      const message =
+        err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "Unable to sign in. Please try again.";
+
+      setError(message);
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   return (
     <div className="min-h-screen bg-[#F5F7FA] dark:bg-[#0B1120] flex items-center justify-center px-4 py-5 transition-colors duration-300">
@@ -212,6 +260,8 @@ const onSubmit = async (e) => {
                 <input
                   type="checkbox"
                   id="remember"
+                  checked={rememberMe}
+                  onChange={(event) => setRememberMe(event.target.checked)}
                   className="rounded border-gray-300"
                 />
                 <label htmlFor="remember">Remember me</label>

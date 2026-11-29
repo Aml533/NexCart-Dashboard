@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "/nexcart-admin-dashboard/",
+  base: "/",
 
   plugins: [
     react(),
