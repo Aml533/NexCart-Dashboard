@@ -2,7 +2,6 @@
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Login from "./pages/Login";
-import TodoList from "./components/TodoList";
 
 
 
@@ -11,9 +10,6 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Login />
-
-        {/* <TodoList/> */}
-
       </AuthProvider>
     </BrowserRouter>
   );
