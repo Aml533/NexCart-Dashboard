@@ -1,10 +1,12 @@
 
 /* =========================================================
-   NEXCART — OBSIDIAN GOLD
-   Luxury Black + Champagne Gold
+   NEXCART — KODA CYAN
+   Modern SaaS Dashboard Design System
+   Primary Cyan + Slate
    Light Mode + Dark Mode
-   Premium SaaS Design System
+   Typography: Roboto
 ========================================================= */
+
 
 /* =========================================================
    01. BRAND FOUNDATION
@@ -12,35 +14,42 @@
 
 :root {
   /* Brand Colors */
-  --nc-primary: #C6A75E;
-  --nc-primary-hover: #B18F45;
-  --nc-primary-soft: #F5EBD1;
-  --nc-primary-light: #E7D19A;
-  --nc-primary-dark: #8F7135;
+  --nc-primary: #00B8DB;
+  --nc-primary-hover: #0092B8;
+  --nc-primary-soft: #E9F3FD;
+  --nc-primary-light: #55D5EB;
+  --nc-primary-dark: #0092B8;
 
-  /* Champagne Gold Palette */
-  --nc-gold: #D4AF70;
-  --nc-gold-light: #F2D9A0;
-  --nc-gold-dark: #A78342;
-  --nc-gold-muted: #BCA477;
+  /* Cyan Palette */
+  --nc-cyan: #00B8DB;
+  --nc-cyan-light: #55D5EB;
+  --nc-cyan-dark: #0092B8;
+  --nc-cyan-muted: #6CCBDD;
 
-  /* Gold Effects */
-  --nc-gold-rgb: 212 175 112;
-  --nc-gold-glow: 0 0 24px rgb(212 175 112 / 14%);
-  --nc-gold-glow-strong: 0 0 28px rgb(212 175 112 / 25%);
+  /* Cyan Effects */
+  --nc-cyan-rgb: 0 184 219;
+  --nc-gold-rgb: 0 184 219;
+  --nc-gold-glow: 0 0 24px rgb(0 184 219 / 12%);
+  --nc-gold-glow-strong: 0 0 28px rgb(0 184 219 / 22%);
+
+  /* Compatibility aliases */
+  --nc-gold: var(--nc-cyan);
+  --nc-gold-light: var(--nc-cyan-light);
+  --nc-gold-dark: var(--nc-cyan-dark);
+  --nc-gold-muted: var(--nc-cyan-muted);
 
   /* Status Colors */
-  --nc-success: #10B981;
-  --nc-success-soft: #D1FAE5;
+  --nc-success: #00C950;
+  --nc-success-soft: #DCFCE7;
 
-  --nc-pending: #D69E36;
+  --nc-pending: #F0B100;
   --nc-pending-soft: #FEF3C7;
 
-  --nc-error: #EF4444;
+  --nc-error: #FB2C36;
   --nc-error-soft: #FEE2E2;
 
-  --nc-info: #3B82F6;
-  --nc-info-soft: #DBEAFE;
+  --nc-info: #00B8DB;
+  --nc-info-soft: #E0F7FC;
 
   /* Typography */
   --nc-font: "Roboto", sans-serif;
@@ -60,6 +69,7 @@
   --nc-navbar-height: 84px;
 }
 
+
 /* =========================================================
    02. LIGHT THEME
 ========================================================= */
@@ -69,83 +79,88 @@
   color-scheme: light;
 
   /* Main Background */
-  --nc-page: #F7F5F0;
+  --nc-page: #F8FAFC;
 
   --nc-page-bg:
     radial-gradient(
-      circle at 8% 0%,
-      rgb(198 167 94 / 9%),
-      transparent 32%
+      ellipse at 8% 0%,
+      rgb(0 184 219 / 7%),
+      transparent 34%
     ),
     radial-gradient(
-      circle at 95% 90%,
-      rgb(198 167 94 / 5%),
-      transparent 30%
+      ellipse at 95% 90%,
+      rgb(0 146 184 / 4%),
+      transparent 32%
     ),
-    #F7F5F0;
+    #F8FAFC;
 
   /* Surfaces */
-  --nc-card: #FFFFFF;
-  --nc-surface: #FFFFFF;
-  --nc-surface-secondary: #FBFAF7;
+  --nc-card: #F7FCFF;
+  --nc-surface: #F7FCFF;
+  --nc-surface-secondary: #F8FAFC;
   --nc-surface-elevated: #FFFFFF;
 
   /* Navigation */
-  --nc-navbar-bg: rgb(255 255 255 / 92%);
-  --nc-sidebar-bg: #FFFFFF;
-  --nc-sidebar-active-bg: #F8F2E5;
+  --nc-navbar-bg: rgb(247 252 255 / 94%);
+  --nc-sidebar-bg: #F7FCFF;
+  --nc-sidebar-active-bg: #E9F3FD;
 
   /* Borders */
-  --nc-border: #EAE5D9;
-  --nc-border-color: #EAE5D9;
-  --nc-border-strong: #D9CBAA;
-  --nc-border-gold: rgb(198 167 94 / 35%);
+  --nc-border: #E9F3FD;
+  --nc-border-color: #E9F3FD;
+  --nc-border-strong: #D1E5F2;
+  --nc-border-gold: rgb(0 184 219 / 25%);
 
   /* Text */
-  --nc-text: #25231F;
-  --nc-text-primary: #25231F;
-  --nc-text-secondary: #77736A;
-  --nc-text-muted: #99948A;
+  --nc-text: #0F172B;
+  --nc-text-primary: #0F172B;
+  --nc-text-secondary: #585C63;
+  --nc-text-muted: #8B95A8;
   --nc-text-inverse: #FFFFFF;
 
   /* Hover */
-  --nc-hover-bg: #F5F1E8;
-  --nc-hover-border: #D4BD87;
+  --nc-hover-bg: #E9F3FD;
+  --nc-hover-border: #00B8DB;
 
   /* Inputs */
   --nc-input-bg: #FFFFFF;
-  --nc-input-text: #25231F;
-  --nc-input-placeholder: #A39D91;
-  --nc-input-border: #E5DFD2;
-  --nc-input-focus: #C6A75E;
+  --nc-input-text: #0F172B;
+  --nc-input-placeholder: #8B95A8;
+  --nc-input-border: #E2E8F0;
+  --nc-input-focus: #00B8DB;
 
   /* Tables */
-  --nc-table-header: #F8F6F1;
-  --nc-table-row: #FFFFFF;
-  --nc-table-row-hover: #FAF7F0;
-  --nc-table-border: #ECE7DD;
+  --nc-table-header: #F8FAFC;
+  --nc-table-row: #F7FCFF;
+  --nc-table-row-hover: #E9F3FD;
+  --nc-table-border: #E9F3FD;
 
   /* Shadows */
   --nc-shadow-card:
-    0 4px 20px rgb(41 34 20 / 4%),
-    0 1px 3px rgb(41 34 20 / 3%);
+    0 4px 20px rgb(15 23 43 / 4%),
+    0 1px 3px rgb(15 23 43 / 3%);
 
   --nc-shadow-hover:
-    0 12px 30px rgb(41 34 20 / 8%),
-    0 0 0 1px rgb(198 167 94 / 12%);
+    0 12px 30px rgb(15 23 43 / 8%),
+    0 0 0 1px rgb(0 184 219 / 10%);
 
   --nc-shadow-navbar:
-    0 2px 16px rgb(41 34 20 / 4%);
+    0 2px 16px rgb(15 23 43 / 4%);
 
   --nc-shadow-gold:
-    0 4px 18px rgb(198 167 94 / 18%);
+    0 4px 18px rgb(0 184 219 / 14%);
 
   /* Status Backgrounds */
-  --nc-success-bg: #EAF8F1;
-  --nc-pending-bg: #FFF7E5;
-  --nc-error-bg: #FEF0F0;
-  --nc-info-bg: #EFF6FF;
+  --nc-success-bg: #DCFCE7;
+  --nc-pending-bg: #FEF3C7;
+  --nc-error-bg: #FEE2E2;
+  --nc-info-bg: #E0F7FC;
+
+  /* Interactive Backgrounds */
+  --nc-button-text: #0F172B;
+  --nc-outline-hover-bg: #E9F3FD;
 }
+
 
 /* =========================================================
    03. DARK THEME
@@ -155,61 +170,61 @@
   color-scheme: dark;
 
   /* Main Background */
-  --nc-page: #0B0B0D;
+  --nc-page: #0F1729;
 
   --nc-page-bg:
     radial-gradient(
       ellipse at 12% 0%,
-      rgb(212 175 112 / 9%),
-      transparent 34%
+      rgb(0 184 219 / 10%),
+      transparent 35%
     ),
     radial-gradient(
-      ellipse at 95% 80%,
-      rgb(212 175 112 / 4%),
+      ellipse at 95% 85%,
+      rgb(0 146 184 / 5%),
       transparent 32%
     ),
-    #0B0B0D;
+    #0F1729;
 
   /* Surfaces */
-  --nc-card: #171719;
-  --nc-surface: #171719;
-  --nc-surface-secondary: #1C1C1E;
-  --nc-surface-elevated: #222224;
+  --nc-card: #1A2338;
+  --nc-surface: #1A2338;
+  --nc-surface-secondary: #202C43;
+  --nc-surface-elevated: #2A3550;
 
   /* Navigation */
-  --nc-navbar-bg: rgb(17 17 19 / 94%);
-  --nc-sidebar-bg: #111113;
-  --nc-sidebar-active-bg: rgb(212 175 112 / 12%);
+  --nc-navbar-bg: rgb(15 23 41 / 95%);
+  --nc-sidebar-bg: #0F1729;
+  --nc-sidebar-active-bg: rgb(0 184 219 / 13%);
 
   /* Borders */
-  --nc-border: #2B2925;
-  --nc-border-color: #2B2925;
-  --nc-border-strong: #49402F;
-  --nc-border-gold: rgb(212 175 112 / 25%);
+  --nc-border: #2A3550;
+  --nc-border-color: #2A3550;
+  --nc-border-strong: #3C4A65;
+  --nc-border-gold: rgb(0 184 219 / 25%);
 
   /* Text */
-  --nc-text: #F5F2EA;
-  --nc-text-primary: #F5F2EA;
-  --nc-text-secondary: #AAA69D;
-  --nc-text-muted: #77736B;
-  --nc-text-inverse: #171719;
+  --nc-text: #F8FAFC;
+  --nc-text-primary: #F8FAFC;
+  --nc-text-secondary: #B6C0D0;
+  --nc-text-muted: #8B95A8;
+  --nc-text-inverse: #0F172B;
 
   /* Hover */
-  --nc-hover-bg: #25231F;
-  --nc-hover-border: #8F7135;
+  --nc-hover-bg: #202C43;
+  --nc-hover-border: #00B8DB;
 
   /* Inputs */
-  --nc-input-bg: #111113;
-  --nc-input-text: #F5F2EA;
-  --nc-input-placeholder: #77736B;
-  --nc-input-border: #35322C;
-  --nc-input-focus: #D4AF70;
+  --nc-input-bg: #1A2338;
+  --nc-input-text: #F8FAFC;
+  --nc-input-placeholder: #8B95A8;
+  --nc-input-border: #2A3550;
+  --nc-input-focus: #00B8DB;
 
   /* Tables */
-  --nc-table-header: #1C1C1E;
-  --nc-table-row: #171719;
-  --nc-table-row-hover: #22211E;
-  --nc-table-border: #2B2925;
+  --nc-table-header: #202C43;
+  --nc-table-row: #1A2338;
+  --nc-table-row-hover: #202C43;
+  --nc-table-border: #2A3550;
 
   /* Shadows */
   --nc-shadow-card:
@@ -218,20 +233,25 @@
 
   --nc-shadow-hover:
     0 12px 32px rgb(0 0 0 / 30%),
-    0 0 0 1px rgb(212 175 112 / 12%);
+    0 0 0 1px rgb(0 184 219 / 15%);
 
   --nc-shadow-navbar:
     0 4px 20px rgb(0 0 0 / 25%);
 
   --nc-shadow-gold:
-    0 4px 22px rgb(212 175 112 / 14%);
+    0 4px 22px rgb(0 184 219 / 16%);
 
   /* Status Backgrounds */
-  --nc-success-bg: rgb(16 185 129 / 12%);
-  --nc-pending-bg: rgb(214 158 54 / 12%);
-  --nc-error-bg: rgb(239 68 68 / 12%);
-  --nc-info-bg: rgb(59 130 246 / 12%);
+  --nc-success-bg: rgb(0 201 80 / 13%);
+  --nc-pending-bg: rgb(240 177 0 / 13%);
+  --nc-error-bg: rgb(251 44 54 / 13%);
+  --nc-info-bg: rgb(0 184 219 / 13%);
+
+  /* Interactive Backgrounds */
+  --nc-button-text: #0F172B;
+  --nc-outline-hover-bg: rgb(0 184 219 / 12%);
 }
+
 
 /* =========================================================
    04. GLOBAL RESET
@@ -291,7 +311,7 @@ button {
 }
 
 ::selection {
-  background: rgb(212 175 112 / 30%);
+  background: rgb(0 184 219 / 25%);
   color: var(--nc-text-primary);
 }
 
@@ -299,6 +319,7 @@ button {
   outline: 2px solid var(--nc-primary);
   outline-offset: 3px;
 }
+
 
 /* =========================================================
    05. SHARED CARDS
@@ -321,7 +342,7 @@ button {
   box-shadow: var(--nc-shadow-hover);
 }
 
-/* Premium card */
+/* Premium Card */
 
 .nc-card-premium {
   position: relative;
@@ -341,13 +362,14 @@ button {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--nc-gold),
-    var(--nc-gold-light),
+    var(--nc-primary),
+    var(--nc-primary-light),
     transparent
   );
 
-  opacity: 0.8;
+  opacity: 0.85;
 }
+
 
 /* =========================================================
    06. PRIMARY BUTTONS
@@ -367,18 +389,17 @@ button {
 
   background: linear-gradient(
     135deg,
-    #E7CA86 0%,
-    #C6A75E 50%,
-    #A78342 100%
+    #00B8DB 0%,
+    #0092B8 100%
   );
 
-  color: #17130B;
+  color: #0F172B;
 
   font: 600 14px var(--nc-font);
   cursor: pointer;
 
   box-shadow:
-    0 4px 14px rgb(198 167 94 / 15%);
+    0 4px 14px rgb(0 184 219 / 18%);
 
   transition:
     background var(--nc-transition),
@@ -389,15 +410,15 @@ button {
 .nc-button-primary:hover {
   background: linear-gradient(
     135deg,
-    #F2D9A0,
-    #D4AF70,
-    #B18F45
+    #55D5EB,
+    #00B8DB,
+    #0092B8
   );
 
   transform: translateY(-2px);
 
   box-shadow:
-    0 7px 20px rgb(198 167 94 / 25%);
+    0 7px 20px rgb(0 184 219 / 25%);
 }
 
 .nc-button-primary:active {
@@ -411,6 +432,7 @@ button {
   box-shadow: none;
 }
 
+
 /* Secondary Button */
 
 .nc-button-secondary {
@@ -419,6 +441,7 @@ button {
   justify-content: center;
   gap: 8px;
 
+  min-height: 42px;
   padding: 11px 18px;
 
   border: 1px solid var(--nc-border-color);
@@ -438,7 +461,8 @@ button {
   border-color: var(--nc-border-strong);
 }
 
-/* Gold Outline Button */
+
+/* Cyan Outline Button */
 
 .nc-button-outline {
   display: inline-flex;
@@ -446,6 +470,7 @@ button {
   justify-content: center;
   gap: 8px;
 
+  min-height: 42px;
   padding: 11px 18px;
 
   border: 1px solid var(--nc-primary);
@@ -461,13 +486,10 @@ button {
 }
 
 .nc-button-outline:hover {
-  background: var(--nc-primary-soft);
+  background: var(--nc-outline-hover-bg);
   box-shadow: var(--nc-shadow-gold);
 }
 
-[data-theme="dark"] .nc-button-outline:hover {
-  background: rgb(212 175 112 / 10%);
-}
 
 /* =========================================================
    07. INPUTS & FORMS
@@ -507,13 +529,14 @@ button {
   border-color: var(--nc-primary);
 
   box-shadow:
-    0 0 0 3px rgb(212 175 112 / 14%);
+    0 0 0 3px rgb(0 184 219 / 13%);
 }
 
 .nc-input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 
 /* Select */
 
@@ -538,8 +561,9 @@ button {
 
 .nc-select:focus {
   border-color: var(--nc-primary);
-  box-shadow: 0 0 0 3px rgb(212 175 112 / 14%);
+  box-shadow: 0 0 0 3px rgb(0 184 219 / 13%);
 }
+
 
 /* Textarea */
 
@@ -563,8 +587,9 @@ button {
 
 .nc-textarea:focus {
   border-color: var(--nc-primary);
-  box-shadow: 0 0 0 3px rgb(212 175 112 / 14%);
+  box-shadow: 0 0 0 3px rgb(0 184 219 / 13%);
 }
+
 
 /* =========================================================
    08. SIDEBAR
@@ -623,6 +648,7 @@ button {
   color: var(--nc-primary);
 }
 
+
 /* =========================================================
    09. NAVBAR
 ========================================================= */
@@ -649,6 +675,7 @@ button {
 .nc-navbar-icon:hover {
   color: var(--nc-primary);
 }
+
 
 /* =========================================================
    10. TABLES
@@ -711,9 +738,12 @@ button {
   border-bottom: none;
 }
 
+
 /* =========================================================
    11. STATUS BADGES
 ========================================================= */
+
+/* Status Text */
 
 .nc-status-success {
   color: var(--nc-success);
@@ -731,7 +761,8 @@ button {
   color: var(--nc-info);
 }
 
-/* Status backgrounds */
+
+/* Status Backgrounds */
 
 .nc-badge-success {
   color: var(--nc-success);
@@ -753,23 +784,34 @@ button {
   background: var(--nc-info-bg);
 }
 
+
 /* =========================================================
-   12. GOLD ACCENTS & EFFECTS
+   12. CYAN ACCENTS & EFFECTS
 ========================================================= */
 
-/* Gold Text */
+/* Cyan Text */
 
 .nc-text-gold {
   color: var(--nc-primary);
 }
 
-/* Gold Border */
+.nc-text-cyan {
+  color: var(--nc-primary);
+}
+
+
+/* Cyan Border */
 
 .nc-border-gold {
   border: 1px solid var(--nc-border-gold);
 }
 
-/* Gold Glow */
+.nc-border-cyan {
+  border: 1px solid var(--nc-border-gold);
+}
+
+
+/* Cyan Glow */
 
 .nc-gold-glow {
   box-shadow: var(--nc-gold-glow);
@@ -779,15 +821,24 @@ button {
   box-shadow: var(--nc-gold-glow-strong);
 }
 
-/* Gold Gradient Text */
+.nc-cyan-glow {
+  box-shadow: var(--nc-gold-glow);
+}
+
+.nc-cyan-glow:hover {
+  box-shadow: var(--nc-gold-glow-strong);
+}
+
+
+/* Cyan Gradient Text */
 
 .nc-gold-gradient-text {
   background: linear-gradient(
     110deg,
-    #A78342 0%,
-    #D4AF70 35%,
-    #F2D9A0 55%,
-    #B18F45 100%
+    #0092B8 0%,
+    #00B8DB 45%,
+    #55D5EB 65%,
+    #0092B8 100%
   );
 
   background-clip: text;
@@ -795,7 +846,22 @@ button {
   -webkit-text-fill-color: transparent;
 }
 
-/* Premium Gold Divider */
+.nc-cyan-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #0092B8 0%,
+    #00B8DB 45%,
+    #55D5EB 65%,
+    #0092B8 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* Premium Cyan Divider */
 
 .nc-gold-divider {
   height: 1px;
@@ -804,10 +870,23 @@ button {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--nc-gold),
+    var(--nc-primary),
     transparent
   );
 }
+
+.nc-cyan-divider {
+  height: 1px;
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--nc-primary),
+    transparent
+  );
+}
+
 
 /* =========================================================
    13. DROPDOWNS & POPOVERS
@@ -842,6 +921,7 @@ button {
   color: var(--nc-primary);
 }
 
+
 /* =========================================================
    14. CHECKBOXES & CHECKED STATES
 ========================================================= */
@@ -855,6 +935,7 @@ button {
   outline: 2px solid var(--nc-primary);
   outline-offset: 3px;
 }
+
 
 /* =========================================================
    15. SCROLLBAR
@@ -883,6 +964,7 @@ button {
   background: var(--nc-primary);
 }
 
+
 /* =========================================================
    16. MUTED TEXT & UTILITIES
 ========================================================= */
@@ -910,6 +992,7 @@ button {
 .nc-transition {
   transition: all var(--nc-transition);
 }
+
 
 /* =========================================================
    17. ACCESSIBILITY & REDUCED MOTION
