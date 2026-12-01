@@ -21,6 +21,7 @@ import Login from "../pages/Login";
 import NotFound from "../pages/NotFound";
 import LoadingPage from "../pages/LoadingPage";
 import Wishlists from "../pages/Wishlists";
+import SharedUI from "../pages/SharedUI";
 
 // Check authentication for public route redirects.
 const isAuthenticated = () => {
@@ -58,6 +59,7 @@ function AppRoutes() {
 
       {/* Public route */}
       <Route path="/login" element={<LoginRoute />} />
+      <Route path="/shared-ui" element={<SharedUI />} />
 
       {/* Protected admin routes */}
       <Route element={<ProtectedRoute />}>
