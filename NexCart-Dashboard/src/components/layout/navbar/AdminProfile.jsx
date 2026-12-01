@@ -49,7 +49,7 @@ function AdminProfile({ adminName = "Admin" }) {
         className="flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-(--nc-hover-bg)"
       >
         {/* Avatar */}
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(--nc-primary)/20 bg-(--nc-primary)/10 text-(--nc-primary)">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-(border-cyan-400)/20 bg-(--nc-primary)/10 text-(--nc-primary)">
           <i className="fa-solid fa-user-tie text-lg" />
         </div>
 
@@ -73,10 +73,10 @@ function AdminProfile({ adminName = "Admin" }) {
           className={`absolute right-0 top-14 z-50 w-52 overflow-hidden rounded-xl border shadow-xl ${
             isDark
               ? "border-slate-700 bg-(--nc-surface)"
-              : "border-(--nc-border-color) bg-(--nc-surface)"
+              : "border-(border-cyan-400) bg-(--nc-surface)"
           }`}
         >
-          <div className="border-b border-(--nc-border-color) px-4 py-3">
+          <div className="border-b border-(border-cyan-400) px-4 py-3">
             <p className="truncate text-sm font-semibold text-(--nc-text-primary)">
               {adminName}
             </p>
