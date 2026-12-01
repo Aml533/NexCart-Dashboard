@@ -1,12 +1,32 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../../../context/ThemeContext";
 
 function NavbarNotifications() {
   const [isOpen, setIsOpen] = useState(false);
+  const notificationsRef = useRef(null);
   const { isDark } = useTheme();
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [isOpen]);
+
   return (
-    <div className="relative">
+    <div ref={notificationsRef} className="relative">
       {/* Notification button */}
       <button
         type="button"
