@@ -32,7 +32,6 @@ const navigationGroups = [
         name: "Add Product",
         path: "/products/new",
         icon: "fa-solid fa-plus",
-        badge: "NEW",
       },
       {
         name: "Orders",
