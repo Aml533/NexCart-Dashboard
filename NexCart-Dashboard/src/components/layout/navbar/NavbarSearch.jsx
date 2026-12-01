@@ -45,7 +45,7 @@ function NavbarSearch() {
       className={`hidden h-10 w-48 items-center gap-2 rounded-xl border px-3 transition-all lg:flex xl:w-60 ${
         isDark
           ? "border-slate-700 bg-slate-900/60 focus-within:border-(--nc-primary)"
-          : "border-(--nc-border-color) bg-(--nc-surface) focus-within:border-(--nc-primary)"
+          : "border-(border-cyan-400) bg-(--nc-surface) focus-within:border-(--nc-primary)"
       }`}
     >
       <i className="fa-solid fa-magnifying-glass text-sm text-(--nc-text-secondary)" />

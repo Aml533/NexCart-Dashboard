@@ -36,7 +36,7 @@ function NavbarNotifications() {
         className={`relative flex h-11 w-11 items-center justify-center rounded-xl border transition-all duration-200 ${
           isDark
             ? "border-slate-700 bg-slate-900/60 text-slate-300 hover:border-(--nc-primary) hover:text-(--nc-primary)"
-            : "border-(--nc-border-color) bg-(--nc-surface) text-(--nc-text-secondary) hover:border-(--nc-primary) hover:text-(--nc-primary)"
+            : "border-(border-cyan-400) bg-(--nc-surface) text-(--nc-text-secondary) hover:border-(--nc-primary) hover:text-(--nc-primary)"
         }`}
       >
         <i className="fa-regular fa-bell text-lg" />
