@@ -12,7 +12,12 @@ import {
   Cell,
 } from "recharts";
 
-import { getAdminDashboard } from "../api/orders";
+import { getAdminDashboard, getAdminOrders } from "../api/orders";
+import {
+  getDateRange,
+  calculateDailyRevenue,
+} from "../utils/revenue";
+
 import AnalyticsSkeleton from "../components/common/skeletons/AnalyticsSkeleton";
 
 const STATUS_COLORS = [
@@ -133,7 +138,69 @@ function Analytics() {
         throw new Error("Invalid analytics response.");
       }
 
-      setDashboardData(data);
+let dailyRecords = data.dailyRevenue;
+
+if (!Array.isArray(dailyRecords) || dailyRecords.length === 0) {
+  const { from, to } = getDateRange(30);
+  const allOrders = [];
+  const limit = 100;
+  let finished = false;
+
+  for (let page = 1; page <= 100; page += 1) {
+    const response = await getAdminOrders({
+      page,
+      limit,
+      from,
+      to,
+      sortBy: "createdAt",
+      sortDir: "asc",
+    });
+
+    let result = response;
+
+    for (let depth = 0; depth < 3; depth += 1) {
+      if (Array.isArray(result?.orders)) break;
+      if (!result?.data) break;
+      result = result.data;
+    }
+
+    if (!Array.isArray(result?.orders)) {
+      throw new Error("Unable to read orders for revenue analytics.");
+    }
+
+    allOrders.push(...result.orders);
+
+    const totalPages = Number(result.totalPages);
+    const hasTotalPages =
+      Number.isFinite(totalPages) && totalPages > 0;
+
+    if (
+      result.orders.length === 0 ||
+      (hasTotalPages && page >= totalPages) ||
+      (!hasTotalPages && result.orders.length < limit)
+    ) {
+      finished = true;
+      break;
+    }
+  }
+
+  if (!finished) {
+    throw new Error("Too many orders to load revenue analytics.");
+  }
+
+  dailyRecords = calculateDailyRevenue(allOrders, from, to).map(
+    (day) => ({
+      _id: day.date,
+      revenue: day.revenue,
+      orders: day.orders,
+    }),
+  );
+}
+
+setDashboardData({
+  ...data,
+  dailyRevenue: dailyRecords,
+});
     } catch (err) {
       console.error("Analytics API error:", err);
 
@@ -300,7 +367,7 @@ function Analytics() {
       {/* Revenue chart */}
       <SectionCard
         title="Revenue Performance"
-        subtitle="Daily revenue and order activity returned by your API"
+        subtitle="Daily revenue from the summary, or the last 30 days of orders"
       >
         {dailyRevenue.length === 0 ? (
           <EmptyChart message="Your API has not returned daily revenue records yet." />
