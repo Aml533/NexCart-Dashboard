@@ -1,31 +1,45 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../../../context/ThemeContext";
 import { setAuthToken } from "../../../api/axios";
 
 function AdminProfile({ adminName = "Admin" }) {
   const [isOpen, setIsOpen] = useState(false);
+  const profileRef = useRef(null);
   const navigate = useNavigate();
   const { isDark } = useTheme();
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [isOpen]);
+
   const handleLogout = () => {
-    // Remove the real authentication session.
     sessionStorage.removeItem("nexcart-token");
     sessionStorage.removeItem("nexcart-auth-user");
     sessionStorage.removeItem("adminName");
 
-    // Clear the in-memory Axios authentication token.
     setAuthToken(null);
-
-    // Close the profile dropdown.
     setIsOpen(false);
-
-    // Redirect to login and prevent returning to the protected page.
     navigate("/login", { replace: true });
   };
 
   return (
-    <div className="relative">
+    <div ref={profileRef} className="relative">
       {/* Profile button */}
       <button
         type="button"
@@ -45,7 +59,9 @@ function AdminProfile({ adminName = "Admin" }) {
             {adminName}
           </p>
 
-          <p className="text-xs text-(--nc-text-secondary)">Administrator</p>
+          <p className="text-xs text-(--nc-text-secondary)">
+            Administrator
+          </p>
         </div>
 
         <i className="fa-solid fa-chevron-down hidden text-xs text-(--nc-text-secondary) sm:block" />
