@@ -1,6 +1,6 @@
 
 /* =========================================================
-   NEXCART — KODA CYAN
+   NEXCART —  CYAN
    Modern SaaS Dashboard Design System
    Primary Cyan + Slate
    Light Mode + Dark Mode
@@ -16,7 +16,7 @@
   /* Brand Colors */
   --nc-primary: #00B8DB;
   --nc-primary-hover: #0092B8;
-  --nc-primary-soft: #E9F3FD;
+  --nc-primary-soft: #fde9e9;
   --nc-primary-light: #55D5EB;
   --nc-primary-dark: #0092B8;
 
@@ -79,7 +79,7 @@
   color-scheme: light;
 
   /* Main Background */
-  --nc-page: #F8FAFC;
+  --nc-page: #fcf8f8;
 
   --nc-page-bg:
     radial-gradient(
@@ -92,7 +92,8 @@
       rgb(0 146 184 / 4%),
       transparent 32%
     ),
-    #F8FAFC;
+    
+    #DCEAF7;
 
   /* Surfaces */
   --nc-card: #F7FCFF;
