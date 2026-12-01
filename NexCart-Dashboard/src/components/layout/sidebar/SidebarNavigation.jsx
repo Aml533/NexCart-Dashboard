@@ -27,6 +27,7 @@ const navigationGroups = [
         name: "Products",
         path: "/products",
         icon: "fa-solid fa-box-open",
+        end: true,
       },
       {
         name: "Add Product",

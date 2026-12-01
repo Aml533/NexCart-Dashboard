@@ -79,18 +79,18 @@ function SidebarNavItem({ item, closeSidebar }) {
             </span>
           )}
 
-          {/* Active arrow */}
-          <i
-            className={`
-              fa-solid fa-chevron-right relative z-10
-              text-[9px] transition-all duration-300
-              ${
-                isActive
-                  ? "translate-x-0 opacity-70"
-                  : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-50"
-              }
-            `}
-          />
+        {/* Active arrow */}
+        <i
+          className={`
+            fa-solid fa-chevron-right relative z-10
+            text-[12px] font-bold transition-all duration-300
+            ${
+              isActive
+                ? "translate-x-0 opacity-100"
+                : "-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+            }
+          `}
+        />
         </>
       )}
     </NavLink>
